@@ -3,7 +3,9 @@
 CozyPup Model Benchmark — 评估不同 LLM 在本项目 function calling 场景下的能力
 
 用法:
-    # 编辑脚本底部的 MODELS 和 API 配置
+    # 先设置 API 配置，再按需编辑下面的 MODELS
+    export MODEL_API_BASE=https://your-gateway/v1
+    export MODEL_API_KEY=...
     python scripts/model_benchmark.py
 
     # 只测特定模型
@@ -19,6 +21,7 @@ CozyPup Model Benchmark — 评估不同 LLM 在本项目 function calling 场�
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 import time
@@ -33,9 +36,10 @@ import litellm
 # 配置区 — 修改这里
 # ═══════════════════════════════════════════════════════════
 
-# 中转站配置
-API_BASE = "https://your-gateway/v1"
-API_KEY = "REMOVED_API_KEY"
+# API 配置从环境变量读取（与 backend/.env.example 同名），也可用 --api-base / --api-key 覆盖。
+# 不要把 key 写进这个文件。
+API_BASE = os.getenv("MODEL_API_BASE") or None
+API_KEY = os.getenv("MODEL_API_KEY") or None
 
 # 要测试的模型列表
 MODELS = [
@@ -916,6 +920,8 @@ async def main():
         API_BASE = args.api_base
     if args.api_key:
         API_KEY = args.api_key
+    if not API_KEY:
+        parser.error("missing API key: set MODEL_API_KEY or pass --api-key")
 
     models = args.models.split(",") if args.models else MODELS
     skip = set(args.skip_cases.split(",")) if args.skip_cases else set()
@@ -926,7 +932,7 @@ async def main():
     print(f"CozyPup Model Benchmark")
     print(f"Models: {', '.join(models)}")
     print(f"Tests:  {len(cases)} cases")
-    print(f"API:    {API_BASE}")
+    print(f"API:    {API_BASE or 'provider default'}")
     print()
 
     all_results: dict[str, dict[str, TestResult]] = {}
