@@ -14,7 +14,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import DailyTask, Pet, TaskType
 from app.agents.tools.registry import register_tool
-from app.agents.locale import t
 
 
 @register_tool("create_daily_task")
