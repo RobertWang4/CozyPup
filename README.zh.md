@@ -7,11 +7,11 @@
 
 [English](README.md) | **中文**
 
-> **本仓库是后端。** SwiftUI iOS 客户端在另一个私有仓库，通过 TestFlight 分发；两端如何衔接见 [架构](#架构)。
+> **本仓库是后端。** SwiftUI iOS 客户端在另一个私有仓库；两端如何衔接见 [架构](#架构)。
 
 AI 宠物健康助手。一个聊天界面搞定一切——记录事件、管理宠物档案、找附近宠物医院、设提醒。没有表单，没有按钮，没有引导流程。用户说话，AI 执行。
 
-后端跑在 Google Cloud Run，iOS 应用走 TestFlight 分发。
+后端为 Google Cloud Run 设计，iOS 应用通过 TestFlight 分发。线上服务目前已下线，下面的内容都可以在本地运行。
 
 ## 截图
 
@@ -131,7 +131,7 @@ python -m nano.cli eval --predictor keyword           # 分类器基线
 - [`docs/ADMIN_CLI.md`](docs/ADMIN_CLI.md) — 运维 CLI 完整参考
 - [`docs/debug-guide.md`](docs/debug-guide.md) — 从用户报 bug 到生成回归测试
 - [`backend/nano/README.md`](backend/nano/README.md) — 分类器微调，按教学笔记写的
-- [`CLAUDE.md`](CLAUDE.md) — 工作笔记：约定、部署、加新工具的 checklist
+- [`AGENTS.md`](AGENTS.md) — 给贡献者和编码 agent 的约定与常用命令
 - `web-demo/` — iOS 各屏的静态 HTML 稿（设计参考，不连后端）
 
 ## 技术栈

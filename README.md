@@ -7,11 +7,11 @@
 
 **English** | [中文](README.zh.md)
 
-> **This repository is the backend.** The SwiftUI iOS client lives in a separate private repo and ships through TestFlight; see [Architecture](#architecture) for how the two halves fit together.
+> **This repository is the backend.** The SwiftUI iOS client lives in a separate private repo; see [Architecture](#architecture) for how the two halves fit together.
 
 AI-powered pet health assistant. One chat interface handles everything — recording events, managing pet profiles, finding nearby vets, setting reminders. No forms, no buttons, no onboarding wizards. Users talk to the AI, and the AI executes.
 
-Live on Google Cloud Run; the iOS app ships through TestFlight.
+Built for Google Cloud Run, with the iOS app distributed through TestFlight. The hosted backend is currently offline; everything below runs locally.
 
 ## Screenshots
 
@@ -131,7 +131,7 @@ python -m nano.cli eval --predictor keyword           # classifier baselines
 - [`docs/ADMIN_CLI.md`](docs/ADMIN_CLI.md) — full operator CLI reference
 - [`docs/debug-guide.md`](docs/debug-guide.md) — tracing a user-reported bug from error to regression test
 - [`backend/nano/README.md`](backend/nano/README.md) — the classifier fine-tune, written as a teaching log
-- [`CLAUDE.md`](CLAUDE.md) — working notes: conventions, deployment, the checklist for adding a tool
+- [`AGENTS.md`](AGENTS.md) — conventions and commands for contributors and coding agents
 - `web-demo/` — static HTML mockups of the iOS screens (design reference, no backend)
 
 ## Stack
