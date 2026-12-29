@@ -1,4 +1,5 @@
 import yaml, sys, random
+from pathlib import Path
 
 random.seed(42)
 
@@ -470,7 +471,7 @@ print("total:", len(entries))
 msgs = [e["msg"] for e in entries]
 assert len(msgs) == len(set(msgs)), "duplicate messages found"
 
-out_path = "./backend/nano/data/gen/queries_knowledge.yaml"
+out_path = Path(__file__).with_name("queries_knowledge.yaml")
 with open(out_path, "w", encoding="utf-8") as f:
     yaml.dump(entries, f, allow_unicode=True, default_flow_style=False, sort_keys=False)
 

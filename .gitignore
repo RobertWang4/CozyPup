@@ -84,3 +84,14 @@ backend/dev-agent.py
 feature_list.json
 backend/feature_list.json
 backend/scripts/langgraph_demo.py
+
+# Machine-specific iOS install scripts
+scripts/deploy-to-phone.sh
+scripts/build-to-phone.sh
+
+# Third-party reference pages and raw extracts; fetch with knowledge/scripts/fetch_source.py
+backend/knowledge/sources/
+backend/knowledge/drafts/
+
+# Internal product notes
+docs/internal/
